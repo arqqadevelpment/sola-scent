@@ -58,7 +58,7 @@ def lockup(on_light=False):
     # on_light: gold sun + dark lettering, for light headers (Mon Cherry page)
     src = "logo-lockup-dark.png" if on_light else "logo-lockup-light.png"
     return ('<a class="logo center" href="index.html" aria-label="Solascent home">'
-            f'<img src="assets/img/{src}" alt="Solascent — Space. Soul. Scent." width="700" height="673"></a>')
+            f'<img src="assets/img/{src}" alt="Solascent" width="700" height="592"></a>')
 
 def cart_btn(extra=""):
     return f'<button class="cart-btn" type="button" data-open-cart aria-label="Open cart"{extra}>{CART_SVG}<span class="badge" hidden>0</span></button>'
@@ -96,7 +96,7 @@ def footer():
     </form>
   </div>
   <div class="cols">
-    <div><a class="logo foot-logo" href="index.html" aria-label="Solascent home"><img src="assets/img/logo-lockup-light.png" alt="Solascent — Space. Soul. Scent." width="700" height="673" loading="lazy"></a></div>
+    <div><a class="logo foot-logo" href="index.html" aria-label="Solascent home"><img src="assets/img/logo-lockup-light.png" alt="Solascent" width="700" height="592" loading="lazy"></a></div>
     <div><h2>Shop</h2><ul><li><a href="shop.html">Shop All</a></li><li><a href="index.html#collections">Collections</a></li><li>{ph("Gift Sets")}</li></ul></div>
     <div><h2>Support</h2><ul><li><a href="contact.html">Contact</a></li><li>{ph("FAQs")}</li><li>{ph("Shipping &amp; Returns")}</li><li><a href="index.html#care">Product Care</a></li></ul></div>
     <div><h2>Social Media</h2><ul><li>{ph("Instagram")}</li><li>{ph("TikTok")}</li><li>{ph("Facebook")}</li></ul></div>
@@ -216,8 +216,7 @@ def page_home():
     reviews = "".join(review_card(i, *r) for i, r in enumerate(REVIEWS))
     body = f'''<main id="main">
 <section class="hero-brand t-dark" aria-labelledby="h1">
-  <div class="bg"><img src="assets/img/hero.jpg?v={_v("assets/img/hero.jpg")}" alt="Three Solascent reed diffusers on a dark reflective surface: Cherry Mongolia, Apple Cinnamon and Dark Amber" fetchpriority="high">
-    <canvas class="fluid" aria-hidden="true" data-mask="assets/img/hero-mask.png?v={_v("assets/img/hero-mask.png")}"></canvas></div>
+  <div class="bg"><img src="assets/img/hero.jpg?v={_v("assets/img/hero.jpg")}" alt="Three Solascent reed diffusers on a dark reflective surface: Cherry Mongolia, Apple Cinnamon and Dark Amber" fetchpriority="high"></div>
   <div class="tx"><h1 class="sr" id="h1"><span class="ln">Every Space Has a Soul.</span><em class="ln">Give It a Scent.</em></h1>
     <p>Thoughtfully crafted home fragrances to make every space unmistakably yours.</p>
     <div class="cta"><a class="btn" href="shop.html">Shop Now →</a></div></div>
@@ -281,7 +280,7 @@ def page_home():
 </section>
 
 <section class="closing t-dark" aria-labelledby="h-close">
-  <div class="cbg"><img src="assets/img/closing-bg.jpg?v={_v("assets/img/closing-bg.jpg")}" alt="A Solascent Dark Amber reed diffuser on driftwood beside cream orchids" loading="lazy"></div>
+  <div class="cbg"><img src="assets/img/closing-bg.jpg?v={_v("assets/img/closing-bg.jpg")}" alt="A Solascent Dark Amber reed diffuser on driftwood beside pieces of amber resin" loading="lazy"></div>
   <h2 class="sr" id="h-close">Make Yourself at Home.</h2>
   <p class="l1">Your space. Your rituals. Your atmosphere.</p>
   <p class="l2">Find the scent that makes it yours.</p>
@@ -291,7 +290,7 @@ def page_home():
 '''
     return (head("SOLASCENT — Every Space Has a Soul. Give It a Scent.",
                  "Thoughtfully crafted home fragrances and diffusers designed to transform your atmosphere. Ancient Amber, Mon Cherry and Apple Pine reed diffusers.", "t-dark home")
-            + header("Home") + body + footer() + DRAWER + scripts('<script src="js/fluid.js?v=' + _v("js/fluid.js") + '"></script>\n'))
+            + header("Home") + body + footer() + DRAWER + scripts())
 
 NOTES = {"ancient-amber": "Saffron · Bergamot · Amber · Cedarwood · Vanilla", "mon-cherry": "Cherry · Magnolia · Rose · Musk · Amber", "apple-pine": "Green Apple · Cinnamon · Pine · Cedarwood · Musk"}
 
