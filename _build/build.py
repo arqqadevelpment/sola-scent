@@ -294,8 +294,16 @@ def page_home():
 
 NOTES = {"ancient-amber": "Saffron · Bergamot · Amber · Cedarwood · Vanilla", "mon-cherry": "Cherry · Magnolia · Rose · Musk · Amber", "apple-pine": "Green Apple · Cinnamon · Pine · Cedarwood · Musk"}
 
+# product pages whose top section uses a full-screen scene photo and the collection name as title
+LH_SCENE = {"mon-cherry": dict(title="The Secret Garden", img="mon-cherry-banner.jpg", w=1920, h=1000, banner=True,
+                               alt="Mon Cherry reed diffuser on a stone beside white orchids and draped champagne satin", no_gallery=True,
+                               buy_img="mon-cherry-hero.jpg", buy_alt="Mon Cherry reed diffuser wrapped in twisting driftwood with white orchids"),
+            "apple-pine": dict(title="Root &amp; Ripe", img="apple-pine-hero.jpg",
+                               alt="Apple Pine reed diffuser before driftwood with cinnamon sticks, star anise and half an apple")}
+
 def page_fragrance(slug):
     f = F[slug]; o = [s for s in ORDER if s != slug]
+    sc = LH_SCENE.get(slug)
     notes = "".join(f'<div><p class="ey">{n}</p><p class="sr">{ph("Note TBC")}</p><div class="n">0{i+1}</div></div>' for i, n in enumerate(["Top", "Heart", "Base"]))
     tiles = "".join(f'<div class="tile ph2" role="img" aria-label="{lb} (photography to come)"><svg viewBox="0 0 60 30" fill="none" stroke="#fff" stroke-width="1" aria-hidden="true"><path d="M30 28V12M30 28 14 10M30 28 46 10M30 28 4 18M30 28 56 18"/></svg><span class="lb">{lb}</span></div>'
                     for lb in ["Packaging · box and label", "Reed detail · macro", "Styled in the home", "Label material · " + f["note"]])
@@ -304,24 +312,46 @@ def page_fragrance(slug):
                                                                    ("Care", "Draft: flip reeds to refresh, keep upright."),
                                                                    ("Placement", "Draft: good airflow, away from heat and surfaces.")]))
     cards = "".join(f'''<a class="xc {F[s]["theme"]}" href="{s}.html"><div class="t"><p class="ey">{F[s]["tag"]}</p><p class="sr">{F[s]["name"]}</p><p style="font-size:14px;opacity:.8">{F[s]["mood"]}</p><span class="btn sm">Explore →</span></div>{plinth(s)}</a>''' for s in o)
+    # the gallery is dropped on pages with a scene photo (owner's request on Mon Cherry)
+    gallery = "" if (sc and sc.get("no_gallery")) else f'''<section class="band alt" aria-labelledby="gallery"><p class="ey" id="gallery">04 — Gallery</p>
+  <div class="bento"><div class="tile big pl {f["theme"]}"><img src="assets/img/{slug}.jpg" alt="{f["name"]} bottle, front view" loading="lazy"><span class="lb" style="color:#0B0B0A">Bottle · front view</span></div>{tiles}</div></section>'''
+    # shop photo: a styled scene where the owner supplied one, otherwise the bottle on its plinth
+    buy_media = (f'<div class="pl buy-ph"><img src="assets/img/{sc["buy_img"]}?v={_v("assets/img/" + sc["buy_img"])}" alt="{sc["buy_alt"]}" width="1200" height="1607" loading="lazy"></div>'
+                 if (sc and sc.get("buy_img")) else plinth(slug))
+    if sc:
+        lh_html = (f'<section class="lh lh-scene{" lh-banner" if sc.get("banner") else ""}" aria-labelledby="h1">\n'
+                   f'  <div class="tx"><h1 class="sr" id="h1">{sc["title"]}</h1>\n'
+                   f'    <p>{f["mood"]} {ph("One-line scent intro")}</p>\n'
+                   f'    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div></div>\n'
+                   f'  <div class="pl lh-ph"><img src="assets/img/{sc["img"]}?v={_v("assets/img/" + sc["img"])}" alt="{sc["alt"]}" width="{sc.get("w", 1200)}" height="{sc.get("h", 1607)}" fetchpriority="high"></div>\n'
+                   f'</section>')
+    else:
+        lh_html = (f'<section class="lh" aria-labelledby="h1">\n'
+                   f'  <div class="tx"><p class="ey">{f["tag"]} — 120 ML</p><h1 class="sr" id="h1">{f["name"]}</h1>\n'
+                   f'    <p>{f["mood"]} {ph("One-line scent intro")}</p>\n'
+                   f'    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div>{contour(f["contour"])}</div>\n'
+                   f'  {plinth(slug, "Product master · scene photo to come")}\n'
+                   f'</section>')
     body = f'''<main id="main">
-<section class="lh" aria-labelledby="h1">
-  <div class="tx"><p class="ey">{f["tag"]} — 120 ML</p><h1 class="sr" id="h1">{f["name"]}</h1>
-    <p>{f["mood"]} {ph("One-line scent intro")}</p>
-    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div>{contour(f["contour"])}</div>
-  {plinth(slug, "Product master · scene photo to come")}
+{lh_html}
+<section class="band alt story-band fstory" aria-labelledby="h-fstory">
+  <div class="sb-stick">
+    <p class="ey">02 — Fragrance story</p>
+    <div class="story"><h2 class="sr" id="h-fstory" data-scrub>{ph("Editorial headline")}</h2>
+      <div class="bd"><p class="q">{ph("Pull quote about the atmosphere")}</p>
+        <p>{ph("Paragraph 1: the mood this scent creates, about 35 words.")}</p>
+        <p>{ph("Paragraph 2: where it fits in the home, about 35 words.")}</p>
+        <p class="placed"><span class="ey">Best placed in</span> {ph("Entryway, living room, bedroom")}</p></div></div>
+  </div>
 </section>
-<section class="band alt" aria-labelledby="story"><div class="story"><div><p class="ey" style="margin-bottom:22px">02 — Fragrance story</p><h2 class="sr" id="story">{ph("Editorial headline")}</h2></div>
-  <div class="bd"><p>{ph("Paragraph 1: the mood this scent creates, about 35 words.")}</p><p class="q">{ph("Pull quote about the atmosphere")}</p><p>{ph("Paragraph 2: where it fits in the home, about 35 words.")}</p><p class="ey">Best placed in · {ph("entryway, living room, bedroom")}</p></div></div></section>
 <section class="band" aria-labelledby="profile"><p class="ey">03 — Scent profile</p><h2 class="sr h2" id="profile" style="margin-top:14px">Notes, layer by layer</h2>
   <div class="tl" aria-hidden="true"><i></i><b style="left:0"></b><b style="left:50%"></b><b style="right:0"></b></div>
   <div class="notes">{notes}</div>
   <p class="ey" style="margin-top:34px">Key notes · {NOTES[slug]}</p>
   <div class="meters"><span><b>Longevity</b> &nbsp;{ph("TBC")}</span><span><b>Intensity</b> &nbsp;{ph("TBC")}</span><span><b>Family</b> &nbsp;{ph("TBC")}</span></div></section>
-<section class="band alt" aria-labelledby="gallery"><p class="ey" id="gallery">04 — Gallery</p>
-  <div class="bento"><div class="tile big pl {f["theme"]}"><img src="assets/img/{slug}.jpg" alt="{f["name"]} bottle, front view" loading="lazy"><span class="lb" style="color:#0B0B0A">Bottle · front view</span></div>{tiles}</div></section>
+{gallery}
 <section class="buy" id="shop" aria-labelledby="buyh" data-buy>
-  {plinth(slug)}
+  {buy_media}
   <div class="info"><p class="ey">05 — Shop · {f["tag"]}</p><h2 class="sr" id="buyh">{f["name"]}</h2>
     <p class="price" data-price="{slug}">{ph("Price")}</p>
     <p style="font-size:15px"><b>Size</b> &nbsp; 120 ml / 4.06 fl. oz. <span style="opacity:.55">· one size</span></p>

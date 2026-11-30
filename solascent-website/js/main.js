@@ -200,12 +200,14 @@
   }
 
   /* ---------- brand story: pinned, words fill in as you scroll; the right-hand content appears once the text is complete ---------- */
-  var sb = $("#story.story-band");
-  var sh = sb && $("[data-scrub]", sb);
-  if (sb && sh && !reduce) {
+  /* (also used by the fragrance story on product pages) */
+  $$(".story-band").forEach(function (sb) {
+  var sh = $("[data-scrub]", sb);
+  if (sh && !reduce) {
     var stick = $(".sb-stick", sb), words = sh.textContent.trim().split(/\s+/);
+    var wc = sh.querySelector(".ph") ? "sw ph" : "sw";   // keep the placeholder look on draft headlines
     sh.setAttribute("aria-label", words.join(" "));
-    sh.innerHTML = words.map(function (w) { return '<span class="sw" aria-hidden="true">' + w + "</span>"; }).join(" ");
+    sh.innerHTML = words.map(function (w) { return '<span class="' + wc + '" aria-hidden="true">' + w + "</span>"; }).join(" ");
     var spans = $$(".sw", sh), sTick = false, bdOn = false;
     var sDraw = function () {
       sTick = false;
@@ -223,6 +225,7 @@
     window.addEventListener("resize", sReq);
     window.addEventListener("load", sReq);
   }
+  });
 
   /* ---------- product care: pinned slides that cross-fade smoothly as you scroll (no pushing, no snapping) ---------- */
   var care = $("#care.care-h");
