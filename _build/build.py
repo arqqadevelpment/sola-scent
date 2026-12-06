@@ -10,9 +10,9 @@ def _v(rel):
 V_CSS, V_JS, V_CFG = _v("css/styles.css"), _v("js/main.js"), _v("js/config.js")
 
 F = {
- "ancient-amber":      dict(k="dark",   name="Ancient Amber",      tag="Sacred Amber",         mood="A rich, velvety blend of amber, spices, and sensual woods.",      theme="t-dark",   contour="#D2AC2B", note="black slate with brass contour",  n=1),
+ "ancient-amber":      dict(k="dark",   name="Ancient Amber",      tag="Sacred Amber",         mood="A rich, velvety blend of amber, spices, and sensual woods.",      theme="t-dark",   contour="#dfbe6b", note="black slate with brass contour",  n=1),
  "mon-cherry": dict(k="cherry", name="Mon Cherry", tag="The Secret Garden", mood="A playful expression of fruity florals and modern romance.",     theme="t-cherry", contour="#6E1B38", note="plum and crimson stone",          n=2),
- "apple-pine":  dict(k="apple",  name="Apple Pine",  tag="Root & Ripe",         mood="Crisp orchard fruit meets aromatic spices and evergreen woods.", theme="t-apple",  contour="#D2AC2B", note="cinnamon bark and amber",         n=3),
+ "apple-pine":  dict(k="apple",  name="Apple Pine",  tag="Root & Ripe",         mood="Crisp orchard fruit meets aromatic spices and evergreen woods.", theme="t-apple",  contour="#dfbe6b", note="cinnamon bark and amber",         n=3),
 }
 ORDER = ["ancient-amber", "mon-cherry", "apple-pine"]
 NAV_L = [("Ancient Amber", "ancient-amber.html"), ("Mon Cherry", "mon-cherry.html"), ("Apple Pine", "apple-pine.html")]
@@ -67,10 +67,11 @@ def header(active, on_light=False):
     cur = lambda n: ' aria-current="page"' if n == active else ""
     aromas = "".join(f'<a href="{u}"{cur(n)}>{SUB[n]}</a>' for n, u in NAV_L)
     in_aromas = ' aria-current="page"' if active in [n for n, _ in NAV_L] else ""
-    left = (f'<a href="shop.html"{cur("Shop")}>Shop</a>'
+    left = (f'<a href="about.html"{cur("About Us")}>The Brand</a>'
             f'<div class="nav-dd"><button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false"{in_aromas}>The Aromas</button>'
             f'<div class="dd-menu" role="menu">{aromas}</div></div>')
-    right = "".join(f'<a href="{u}"{cur(n)}>{"The Brand" if n == "About Us" else n}</a>' for n, u in NAV_R if n != "Shop")
+    # desktop bar, left to right: The Brand, The Aromas, [logo], Shop, Contact Us
+    right = "".join(f'<a href="{u}"{cur(n)}>{n}</a>' for n, u in NAV_R if n != "About Us")
     mob = "".join(f'<a href="{u}"{cur(n)}>{n}<small>{SUB[n]}</small></a>' for n, u in NAV)
     return f'''<header class="site-header">
   <div class="hd-left"><button class="menu-btn" type="button" data-open-menu aria-label="Open menu">Menu</button><nav class="nav" aria-label="Collections">{left}</nav></div>
@@ -280,7 +281,7 @@ def page_home():
 </section>
 
 <section class="closing t-dark" aria-labelledby="h-close">
-  <div class="cbg"><img src="assets/img/closing-bg.jpg?v={_v("assets/img/closing-bg.jpg")}" alt="A Solascent Dark Amber reed diffuser on driftwood beside pieces of amber resin" loading="lazy"></div>
+  <div class="cbg"><img src="assets/img/closing-bg.jpg?v={_v("assets/img/closing-bg.jpg")}" alt="A Solascent Cherry Mongolia reed diffuser on a stone beside white orchids and draped champagne satin" loading="lazy"></div>
   <h2 class="sr" id="h-close">Make Yourself at Home.</h2>
   <p class="l1">Your space. Your rituals. Your atmosphere.</p>
   <p class="l2">Find the scent that makes it yours.</p>
@@ -295,11 +296,13 @@ def page_home():
 NOTES = {"ancient-amber": "Saffron · Bergamot · Amber · Cedarwood · Vanilla", "mon-cherry": "Cherry · Magnolia · Rose · Musk · Amber", "apple-pine": "Green Apple · Cinnamon · Pine · Cedarwood · Musk"}
 
 # product pages whose top section uses a full-screen scene photo and the collection name as title
-LH_SCENE = {"mon-cherry": dict(title="The Secret Garden", img="mon-cherry-banner.jpg", w=1920, h=1000, banner=True,
-                               alt="Mon Cherry reed diffuser on a stone beside white orchids and draped champagne satin", no_gallery=True,
+LH_SCENE = {"ancient-amber": dict(title="Sacred Amber", img="ancient-amber-banner.jpg", w=1920, h=1000, center=True, mid=True, tm=5.35, tv="15vw",
+                                  alt="Close-up of glowing amber resin with warm light and soft bokeh"),
+            "mon-cherry": dict(title="The Secret Garden", img="mon-cherry-garden.jpg", w=1920, h=1000, center=True, mid=True, tm=4.15, tv="11.8vw",
+                               alt="A misty enchanted forest glade with soft pink light rays and blossoming flowers", no_gallery=True,
                                buy_img="mon-cherry-hero.jpg", buy_alt="Mon Cherry reed diffuser wrapped in twisting driftwood with white orchids"),
-            "apple-pine": dict(title="Root &amp; Ripe", img="apple-pine-hero.jpg",
-                               alt="Apple Pine reed diffuser before driftwood with cinnamon sticks, star anise and half an apple")}
+            "apple-pine": dict(title="Root &amp; Ripe", img="apple-pine-banner.jpg", w=1920, h=1000, center=True, mid=True, tm=6.5, tv="16vw",
+                               alt="Close-up of dark carved wood with glowing golden resin running through the grain")}
 
 def page_fragrance(slug):
     f = F[slug]; o = [s for s in ORDER if s != slug]
@@ -318,11 +321,12 @@ def page_fragrance(slug):
     # shop photo: a styled scene where the owner supplied one, otherwise the bottle on its plinth
     buy_media = (f'<div class="pl buy-ph"><img src="assets/img/{sc["buy_img"]}?v={_v("assets/img/" + sc["buy_img"])}" alt="{sc["buy_alt"]}" width="1200" height="1607" loading="lazy"></div>'
                  if (sc and sc.get("buy_img")) else plinth(slug))
+    lh_style = (' style="--tm:%s;--tv:%s"' % (sc["tm"], sc["tv"])) if (sc and sc.get("center")) else ""
     if sc:
-        lh_html = (f'<section class="lh lh-scene{" lh-banner" if sc.get("banner") else ""}" aria-labelledby="h1">\n'
+        lh_html = (f'<section class="lh lh-scene{" lh-banner" if sc.get("banner") else ""}{" lh-center" if sc.get("center") else ""}{" lh-mid" if sc.get("mid") else ""}"{lh_style} aria-labelledby="h1">\n'
                    f'  <div class="tx"><h1 class="sr" id="h1">{sc["title"]}</h1>\n'
-                   f'    <p>{f["mood"]} {ph("One-line scent intro")}</p>\n'
-                   f'    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div></div>\n'
+                   f'    {"<div class=lh-sub>" if sc.get("mid") else ""}<p>{f["mood"]} {ph("One-line scent intro")}</p>\n'
+                   f'    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div>{"</div>" if sc.get("mid") else ""}</div>\n'
                    f'  <div class="pl lh-ph"><img src="assets/img/{sc["img"]}?v={_v("assets/img/" + sc["img"])}" alt="{sc["alt"]}" width="{sc.get("w", 1200)}" height="{sc.get("h", 1607)}" fetchpriority="high"></div>\n'
                    f'</section>')
     else:
@@ -380,7 +384,7 @@ def page_shop():
 </article>
 '''
     body = f'''<main id="main" class="t-light">
-<section class="sh"><p class="ey" style="color:#7b6a1d">The collection</p><h1 class="sr">Shop All Diffusers</h1><p>{ph("One supporting line")} &nbsp;·&nbsp; 3 fragrances</p></section>
+<section class="sh"><p class="ey" style="color:#85692a">The collection</p><h1 class="sr">Shop All Diffusers</h1><p>{ph("One supporting line")} &nbsp;·&nbsp; 3 fragrances</p></section>
 <section class="pg" aria-label="Products">{cards}</section>
 <div class="reas"><span>{ph("Shipping")}</span><span>{ph("Returns")}</span><span>{ph("Secure payment")}</span></div>
 </main>
@@ -390,7 +394,7 @@ def page_shop():
 def page_contact():
     body = f'''<main id="main">
 <div class="ct" id="contactWrap">
-  <section class="fm t-light" aria-labelledby="h1"><p class="ey" style="color:#7b6a1d">Contact Us</p><h1 class="sr" id="h1">We’d love to hear from you</h1>
+  <section class="fm t-light" aria-labelledby="h1"><p class="ey" style="color:#85692a">Contact Us</p><h1 class="sr" id="h1">We’d love to hear from you</h1>
     <p style="margin-top:20px;font-size:18px;opacity:.75">{ph("One line: questions about scents, orders or gifting")}</p>
     <form id="contactForm" novalidate>
       <div class="fld"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required><span class="err" role="alert"></span></div>
@@ -404,7 +408,7 @@ def page_contact():
       <p id="demoNote" style="display:none;margin-top:12px;font-size:12px;opacity:.7">Demo mode: this message was not sent. Set <code>formEndpoint</code> in js/config.js.</p>
       <p style="margin-top:24px"><a class="btn" href="shop.html">Back to Shop</a></p></div>
   </section>
-  <aside class="sd"><p class="ey" style="color:#D2AC2B">Reach us</p><p class="sr" style="font-size:clamp(36px,4vw,56px)">Other ways to talk</p>
+  <aside class="sd"><p class="ey" style="color:#dfbe6b">Reach us</p><p class="sr" style="font-size:clamp(36px,4vw,56px)">Other ways to talk</p>
     <div><p class="ey">Email</p><p style="margin-top:6px">{ph("email TBC")}</p></div>
     <div><p class="ey">Phone / WhatsApp</p><p style="margin-top:6px">{ph("number TBC")}</p></div>
     <div><p class="ey">Response time</p><p style="margin-top:6px">{ph("TBC")}</p></div>

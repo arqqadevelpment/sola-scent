@@ -4,7 +4,7 @@
    Per-fragrance themes derive from the approved packaging.
    ========================================================== */
 :root{
-  --obs:#0B0B0A; --cream:#FFFCF3; --brass:#D2AC2B; --carbon:#241F1A; --concrete:#9A9892;
+  --obs:#0B0B0A; --cream:#FFFCF3; --brass:#dfbe6b; --carbon:#241F1A; --concrete:#9A9892;
   --serif:'Cormorant Garamond','Times New Roman',serif;
   --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'DM Mono',ui-monospace,Menlo,monospace;
@@ -13,9 +13,9 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 /* ---------- themes ---------- */
-.t-dark  {--bg:#0B0B0A;--surf:#171614;--fg:#FFFCF3;--ac:#D2AC2B;--acfg:#0B0B0A;--plinth:#CFC6B2;--t1:#2b2a27;--t2:#0B0B0A;--line:rgba(255,252,243,.18)}
+.t-dark  {--bg:#0B0B0A;--surf:#171614;--fg:#FFFCF3;--ac:#dfbe6b;--acfg:#0B0B0A;--plinth:#CFC6B2;--t1:#2b2a27;--t2:#0B0B0A;--line:rgba(255,252,243,.18)}
 .t-cherry{--bg:#F5E6E5;--surf:#EBD0D1;--fg:#2A1426;--ac:#6E1B38;--acfg:#FFFCF3;--plinth:#E3BDC1;--t1:#4a2142;--t2:#7d1e3c;--line:rgba(42,20,38,.2)}
-.t-apple {--bg:#3A2318;--surf:#2E1B12;--fg:#FFFCF3;--ac:#D2AC2B;--acfg:#241F1A;--plinth:#E6C27C;--t1:#6a4330;--t2:#3a2318;--line:rgba(255,252,243,.2)}
+.t-apple {--bg:#3A2318;--surf:#2E1B12;--fg:#FFFCF3;--ac:#dfbe6b;--acfg:#241F1A;--plinth:#E6C27C;--t1:#6a4330;--t2:#3a2318;--line:rgba(255,252,243,.2)}
 .t-light {--bg:#FFFCF3;--surf:#F1E9CF;--fg:#0B0B0A;--ac:#0B0B0A;--acfg:#FFFCF3;--plinth:#E8E1CF;--line:rgba(11,11,10,.16)}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -29,7 +29,7 @@ h1,h2,h3,p{margin:0}
 .sr{font-family:var(--serif);font-weight:500;line-height:.95}
 .ey{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;font-weight:400}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;background:var(--brass);color:var(--obs);padding:10px 16px;z-index:200;font-size:13px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--gold-metal);color:var(--obs);padding:10px 16px;z-index:200;font-size:13px}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
 .ph{border-bottom:1px dashed currentColor;opacity:.65;font-family:var(--serif);font-style:italic;font-size:1.05em;white-space:normal}
@@ -60,7 +60,7 @@ h1,h2,h3,p{margin:0}
 .nav a[aria-current=page]{border-color:var(--brass);opacity:1}
 .cart-btn{position:relative;width:28px;height:28px;display:grid;place-items:center}
 .cart-btn svg{width:25px;height:25px}
-.badge{position:absolute;right:-9px;top:-7px;background:var(--brass);color:var(--obs);border-radius:99px;font:600 10px/17px var(--sans);min-width:17px;height:17px;text-align:center;padding:0 4px}
+.badge{position:absolute;right:-9px;top:-7px;background:var(--gold-metal);color:var(--obs);border-radius:99px;font:600 10px/17px var(--sans);min-width:17px;height:17px;text-align:center;padding:0 4px}
 [hidden]{display:none!important}
 .menu-btn{display:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
 @media (max-width:1180px){
@@ -474,10 +474,10 @@ h1,h2,h3,p{margin:0}
 /* signature cards: subtle shiny-gold hover (soft glow, thin gold edge, light sheen sweep) */
 .sig{position:relative;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .sig::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:40%;z-index:4;pointer-events:none;opacity:0;transform:skewX(-18deg);
-  background:linear-gradient(90deg,rgba(255,232,150,0) 0%,rgba(255,226,140,.20) 50%,rgba(255,232,150,0) 100%)}
+  background:linear-gradient(90deg,rgba(240,217,147,0) 0%,rgba(240,217,147,.22) 50%,rgba(240,217,147,0) 100%)}
 .sig:hover::after,.sig:focus-visible::after{animation:sigSheen 1.1s var(--ease) forwards}
 .sig .sr{transition:color .5s var(--ease)}
-.sig:hover .sr{color:#F1D98A}
+.sig:hover .sr{color:#f0d993}
 @keyframes sigSheen{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.sig:hover::after,.sig:focus-visible::after{animation:none}}
 
@@ -599,8 +599,8 @@ h1,h2,h3,p{margin:0}
    From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/stale-cheetah-42
    MIT License, Copyright (c) mrhyddenn
    Adapted: scoped to .btn, brand gold instead of blue (gold stroke at rest, gold fill on hover), pill shape kept (site design rule). */
-.btn,.btn.ol{position:relative;overflow:hidden;background:transparent;border-color:#D2AC2B;color:#D2AC2B;box-shadow:none;transition:all .2s ease-in}
-.btn:hover,.btn:focus-visible{transform:none;background:#D2AC2B;border-color:#D2AC2B;color:#0B0B0A;box-shadow:none;transition:all .2s ease-out}
+.btn,.btn.ol{position:relative;overflow:hidden;background:transparent;border-color:transparent;color:#dfbe6b;box-shadow:none;transition:all .2s ease-in}
+.btn:hover,.btn:focus-visible{transform:none;background:var(--gold-metal);border-color:transparent;color:#0B0B0A;box-shadow:none;transition:all .2s ease-out}
 .btn::before{content:"";display:block;width:0;height:86%;position:absolute;top:7%;left:0;opacity:0;background:#FFFCF3;box-shadow:0 0 50px 30px #FFFCF3;transform:skewX(-20deg);pointer-events:none}
 .btn:hover::before,.btn:focus-visible::before{animation:btn-sweep .5s linear}
 @keyframes btn-sweep{from{opacity:0;left:0}50%{opacity:1}to{opacity:0;left:100%}}
@@ -609,8 +609,8 @@ h1,h2,h3,p{margin:0}
 .nl-row .btn::before{display:none}
 .nl-row .btn:hover,.nl-row .btn:focus-visible{background:transparent;color:var(--cream);box-shadow:none}
 /* collection panel buttons: the whole panel is the link, so hovering the panel triggers the glow (no sweep: the button must stay unpositioned) */
-.btn.tr-go{position:static;overflow:visible;background:transparent;border-color:#D2AC2B;color:#D2AC2B}
-.tr-p:hover .btn.tr-go{background:#D2AC2B}
+.btn.tr-go{position:relative;overflow:visible;background:transparent;border-color:transparent;color:#dfbe6b}
+.tr-p:hover .btn.tr-go{background:var(--gold-metal)}
 .btn.tr-go::before{display:none}
 /* cart drawer is light: dark text on the gold stroke */
 .tr-p:hover .btn.tr-go{color:#0B0B0A}
@@ -736,7 +736,7 @@ h1,h2,h3,p{margin:0}
 .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}   /* keeps the menu open while the pointer crosses the gap */
 .dd-menu a{padding:14px 26px;border-bottom:0;opacity:.85;white-space:nowrap}
 .dd-menu a:hover{opacity:1;color:#F1D98A}
-.dd-menu a[aria-current=page]{color:#D2AC2B;opacity:1}
+.dd-menu a[aria-current=page]{color:#dfbe6b;opacity:1}
 .nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu,.nav-dd.open .dd-menu{opacity:1;visibility:visible;transform:none}
 
 /* three collection panels: slower, smoother open / close */
@@ -770,17 +770,6 @@ h1,h2,h3,p{margin:0}
   .sig .mt p{font-size:14px}
 }
 
-/* signature cards: only the names rest on the photo; description and notes appear on hover (touch devices and phones show everything) */
-@media (hover:hover) and (min-width:901px){
-  .sig .mt{gap:4px}
-  .sig .mt>p:not(.ey),.sig .mt .lnk{max-height:0;opacity:0;overflow:hidden;margin:0;padding:0;border:0;transition:max-height .9s cubic-bezier(.2,.7,.2,1),opacity .6s ease,margin .6s ease}
-  .sig .mt .notes-line{padding-top:0}
-  .sig:hover .mt>p:not(.ey):not(.notes-line){max-height:90px;opacity:.9;margin-top:6px}
-  .sig:hover .mt .notes-line{max-height:70px;opacity:1;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,252,243,.28)}
-  .sig:hover .mt .lnk{max-height:30px;opacity:1;margin-top:6px}
-  .sig .mt{background-image:linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,0) 100%)!important;transition:background .6s ease}
-  .sig:hover .mt{background-image:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.7) 65%,rgba(0,0,0,0) 100%)!important}
-}
 
 /* Sacred Amber panel: a little darker (the new photo is brighter) */
 .tr-ancient-amber::after{background:rgba(0,0,0,.47)}
@@ -861,3 +850,85 @@ h1,h2,h3,p{margin:0}
   .lh-banner .tx{align-self:start;justify-content:center;height:calc(max(52.08vw, 100svh - var(--hh), 540px) * .70);padding-top:16px;padding-bottom:16px}
   .lh-banner .tx .sr{white-space:nowrap}
 }
+/* closing banner on the light satin photo: deeper shade behind the copy so the text and gold button stay readable */
+.closing::before{background:linear-gradient(90deg,rgba(11,11,10,.74) 0%,rgba(11,11,10,.6) 36%,rgba(11,11,10,.14) 64%,rgba(11,11,10,0) 100%),linear-gradient(0deg,rgba(11,11,10,.35) 0%,rgba(11,11,10,0) 45%)}
+.closing .btn:not(:hover):not(:focus-visible){background:rgba(11,11,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* ---------- Sacred Amber: full-bleed photo banner, copy centred (type styled like the home Product care intro) ---------- */
+.lh.lh-center{display:grid;grid-template-columns:1fr;place-items:center;background:#1a0f08;overflow:hidden;isolation:isolate}
+.lh-center .lh-ph{position:absolute;inset:0;z-index:-2;height:auto;min-height:0;background:#1a0f08}
+.lh-center .lh-ph img{width:100%;height:100%;object-fit:cover;object-position:center}
+.lh-center::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(11,11,10,.55) 0%,rgba(11,11,10,.38) 60%,rgba(11,11,10,.3) 100%)}
+.lh-center .tx{align-items:center;text-align:center;justify-content:center;max-width:min(1100px,92vw);padding:clamp(36px,6svh,90px) var(--pad)}
+.lh-center .tx .sr{font-size:clamp(44px,6vw,104px);line-height:1.04;white-space:nowrap}
+.lh-center .tx p{font-size:clamp(18px,1.7vw,26px);max-width:min(820px,90vw);margin:28px auto 0;opacity:.92;line-height:1.5}
+.lh-center .cta{justify-content:center;margin-top:44px}
+@media (max-width:900px){
+  .lh.lh-center{display:grid;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:520px}
+  .lh-center .lh-ph{order:0;position:absolute;min-height:0}
+  .lh-center .tx{padding:30px 24px}
+  .lh-center .tx .sr{font-size:clamp(36px,11vw,64px)}
+  .lh-center .tx p{font-size:clamp(16px,4.4vw,20px)}
+}
+.lh-center .tx p .ph{white-space:nowrap}
+/* Sacred Amber banner: same type scale and spacing as the home "05 — Product care" intro */
+.lh-center .tx{gap:0;max-width:min(1100px,92vw)}
+.lh-center .tx .sr{font-size:clamp(46px,7vw,120px);line-height:1.04;color:#FFFCF3}
+.lh-center .tx p{font-size:clamp(18px,1.7vw,26px);line-height:1.6;max-width:min(820px,90vw);margin:28px auto 0;opacity:.92;color:#FFFCF3}
+.lh-center .cta{margin-top:56px}
+@media (max-width:900px){.lh-center .tx .sr{font-size:clamp(38px,11vw,64px)}.lh-center .tx p{font-size:clamp(16px,4.4vw,20px)}}
+/* Sacred Amber banner: the title is sized from the line of text under it, so both span the same width */
+@media (min-width:901px){
+  .lh-center .tx{--pf:clamp(18px,1.7vw,26px)}
+  .lh-center .tx p{font-size:var(--pf)}
+  .lh-center .tx .sr{font-size:calc(var(--pf) * var(--tm,4.63));max-width:none;width:100%;text-align:center}
+  .lh-center .tx{overflow:visible;width:100%}
+}
+@media (max-width:900px){.lh-center .tx .sr{font-size:clamp(32px,var(--tv,13.6vw),100px);max-width:none;width:100%;text-align:center}.lh-center .tx{overflow:visible;width:100%}}
+.t-cherry .lh-center::before{background:radial-gradient(ellipse at center,rgba(11,11,10,.42) 0%,rgba(11,11,10,.28) 60%,rgba(11,11,10,.22) 100%)}
+/* Mon Cherry banner: the title sits at the exact vertical middle of the banner, the line and button hang below it */
+.lh-mid .tx{display:grid;grid-template-rows:1fr auto 1fr;align-content:stretch;justify-items:center;height:100%;padding-top:0;padding-bottom:0}
+.lh-mid .tx .sr{grid-row:2}
+.lh-mid .lh-sub{grid-row:3;align-self:start;display:grid;justify-items:center}
+
+/* collection panels: the photo finishes opening first (1.5s), then the text fades in on a fixed-width block, so it never reflows while the panel is still growing */
+@media (hover:hover) and (min-width:701px){
+  .trio .tr-c{width:min(780px,calc(66vw - 56px))}
+  .trio .tr-p:hover .tr-c,.trio .tr-p:focus-within .tr-c{transition:opacity 1.1s ease 1.65s,transform 1.3s cubic-bezier(.2,.7,.2,1) 1.65s}
+}
+/* a little quicker: panel opens in 1.25s, text starts the moment it has settled and fades in over .8s */
+.tr-p{transition:flex-grow 1.25s cubic-bezier(.6,.05,.2,1) .06s}
+@media (hover:hover) and (min-width:701px){
+  .trio .tr-p:hover .tr-c,.trio .tr-p:focus-within .tr-c{transition:opacity .8s ease 1.33s,transform 1s cubic-bezier(.2,.7,.2,1) 1.33s}
+}
+/* quicker again: panel opens in 1s, text fades in right after (0.65s) */
+.tr-p{transition:flex-grow 1s cubic-bezier(.6,.05,.2,1) .04s}
+@media (hover:hover) and (min-width:701px){
+  .trio .tr-p:hover .tr-c,.trio .tr-p:focus-within .tr-c{transition:opacity .65s ease 1.06s,transform .85s cubic-bezier(.2,.7,.2,1) 1.06s}
+}
+/* Mon Cherry banner: text block sits a little above the exact middle */
+.lh-mid .tx{padding-bottom:14svh}
+
+/* ---------- Buttons: the logo's own gold ----------
+   Colours sampled from the logo mark: shadow #cfaa56, mid #dfbe6b, highlight #f0d993. The metallic gradient is used for the hover fill and the 1px outline. */
+:root{--gold-metal:linear-gradient(135deg,#cfaa56 0%,#e7cb80 28%,#f0d993 48%,#dfbe6b 66%,#cfaa56 100%)}
+.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--gold-metal);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.nl-row .btn::after{display:none}
+
+/* Signature cards: description, notes and "Discover" are always visible (no hover needed); cards are tall enough for all of it, the section is at least one screen and grows if it must */
+.sig .mt{gap:6px;background-image:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.74) 64%,rgba(0,0,0,0) 100%)!important}
+.sig .mt>p:not(.ey){opacity:.92}
+.sig .mt .notes-line{opacity:1}
+@media (min-width:901px){
+  .sig-band{height:auto;min-height:100svh;min-height:max(100svh,700px)}
+  .sig-band .sigs{flex:1 1 auto;min-height:clamp(440px,55svh,820px);grid-template-rows:minmax(0,1fr)}
+}
+
+/* Signature cards, taller: the description sits over the photo on the same translucent shade as before; the cards are tall enough that the photo stays clearly visible above it. The section is at least one screen and grows to fit. */
+.sig-band{height:auto;min-height:100svh}
+.sig-band .sigs{flex:none;min-height:0;grid-template-rows:none;align-items:stretch}
+.sig-band .sig{height:auto}
+.sig-band .sig .pl{aspect-ratio:1/1.78;height:auto}
+.sig-band .sig .pl img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sig .mt{position:absolute;left:0;right:0;bottom:0}
+@media (max-width:900px){.sig-band .sig .pl{aspect-ratio:1/1.6;height:auto}}
