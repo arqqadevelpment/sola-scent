@@ -86,7 +86,7 @@
     if (a) {
       var wrap = a.closest("[data-buy]");
       var q = 1;
-      if (wrap) { var inp = $("input", wrap); q = Math.max(1, parseInt(inp && inp.value, 10) || 1); }
+      if (wrap) { var inp = $("select, input", wrap); q = Math.max(1, parseInt(inp && inp.value, 10) || 1); }
       add(a.getAttribute("data-add"), q); return;
     }
     if (t.closest("[data-open-cart]")) { closeMenu(); openCart(); return; }
@@ -300,7 +300,7 @@
         var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   // +1 entering, -1 leaving
         p = Math.max(-1, Math.min(1, p));
         var bg = $(".pbg", sec), tx = $(".pcon", sec);
-        if (bg) bg.style.transform = "translate3d(0," + (-p * r.height * 0.16).toFixed(1) + "px,0)";
+        if (bg) bg.style.transform = "translate3d(0," + (-p * r.height * (parseFloat(sec.getAttribute("data-parallax")) || 0.16)).toFixed(1) + "px,0)";
         if (tx) tx.style.transform = "translate3d(0," + (p * r.height * 0.05).toFixed(1) + "px,0)";
       });
     };
