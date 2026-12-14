@@ -562,7 +562,7 @@ def page_fragrance(slug):
   <div class="r"><span data-price="{slug}">{ph("Price")}</span><button class="btn" type="button" data-add="{slug}">Add to Cart</button></div></div>
 '''
     return (head(f'{coll} — {f["name"]} Reed Diffuser | Solascent', c["sub"], f["theme"], f"assets/img/{slug}.jpg")
-            + header(f["name"], f["theme"] == "t-cherry") + body + footer() + DRAWER + scripts())
+            + header(f["name"]) + body + footer() + DRAWER + scripts())
 
 def page_shop():
     cards = ""

@@ -1032,8 +1032,8 @@ body.t-cherry main>section:not(.lh) .btn,body.t-cherry .buybar .btn{background:#
 body.t-cherry .care-line.care-pic::before{background:rgba(14,11,9,.64)}
 /* gentle parallax: a little overflow above and below so no edge shows while it moves */
 .care-line .care-photo.pbg{inset:auto;left:0;right:0;top:-10%;height:120%}
-/* Root & Ripe keeps a dark main menu above the beige page */
-body.t-apple .site-header{--bg:#0B0B0A;--fg:#FFFCF3;--line:rgba(255,252,243,.18)}
+/* The Secret Garden and Root & Ripe keep a dark main menu above their light pages */
+body.t-cherry .site-header,body.t-apple .site-header{--bg:#0B0B0A;--fg:#FFFCF3;--line:rgba(255,252,243,.18)}
 /* keeps the longest note name, "Green Apple · Cinnamon", on one line */
 @media (min-width:901px){body.t-apple .ncards .nc figcaption .sr{font-size:clamp(17px,1.6vw,24px);white-space:nowrap}}
 /* Root & Ripe care photo: dimmed enough for white text while the room still shows */
