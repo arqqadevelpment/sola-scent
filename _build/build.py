@@ -67,12 +67,16 @@ def header(active, on_light=False):
     cur = lambda n: ' aria-current="page"' if n == active else ""
     aromas = "".join(f'<a href="{u}"{cur(n)}>{SUB[n]}</a>' for n, u in NAV_L)
     in_aromas = ' aria-current="page"' if active in [n for n, _ in NAV_L] else ""
-    left = (f'<a href="about.html"{cur("About Us")}>The Brand</a>'
+    # main menu order: Shop, The Aromas, [logo], The Brand, Contact Us
+    left = (f'<a href="shop.html"{cur("Shop")}>Shop</a>'
             f'<div class="nav-dd"><button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false"{in_aromas}>The Aromas</button>'
             f'<div class="dd-menu" role="menu">{aromas}</div></div>')
-    # desktop bar, left to right: The Brand, The Aromas, [logo], Shop, Contact Us
-    right = "".join(f'<a href="{u}"{cur(n)}>{n}</a>' for n, u in NAV_R if n != "About Us")
-    mob = "".join(f'<a href="{u}"{cur(n)}>{n}<small>{SUB[n]}</small></a>' for n, u in NAV)
+    right = (f'<a href="about.html"{cur("About Us")}>The Brand</a>'
+             f'<a href="contact.html"{cur("Contact Us")}>Contact Us</a>')
+    mob_items = ([("Home", "index.html", "Home", ""), ("Shop", "shop.html", "Shop", "All diffusers")]
+                 + [(n, u, SUB[n], n) for n, u in NAV_L]
+                 + [("About Us", "about.html", "The Brand", "Our story"), ("Contact Us", "contact.html", "Contact Us", "")])
+    mob = "".join(f'<a href="{u}"{cur(key)}>{label}<small>{small}</small></a>' for key, u, label, small in mob_items)
     return f'''<header class="site-header">
   <div class="hd-left"><button class="menu-btn" type="button" data-open-menu aria-label="Open menu">Menu</button><nav class="nav" aria-label="Collections">{left}</nav></div>
   {lockup(on_light)}
@@ -304,72 +308,122 @@ LH_SCENE = {"ancient-amber": dict(title="Sacred Amber", img="ancient-amber-banne
             "apple-pine": dict(title="Root &amp; Ripe", img="apple-pine-banner.jpg", w=1920, h=1000, center=True, mid=True, tm=6.5, tv="16vw",
                                alt="Close-up of dark carved wood with glowing golden resin running through the grain")}
 
+# Collection page copy, from "SolaScent Inner Pages.docx"
+CARE_STEPS_SHARED = [
+    ("Set it up", "Remove the stopper, insert the reeds and allow them to absorb the fragrance for 5–6 hours."),
+    ("Let it flow", "Place your diffuser in a suitable area where air can circulate naturally."),
+    ("Refresh", "Turn the reeds periodically."),
+    ("Handle with care", "Keep away from direct sunlight, heat and flames. Avoid contact with skin and eyes. Keep out of reach of children and pets. Do not ingest."),
+]
+PAGES = {
+    "mon-cherry": dict(
+        coll="The Secret Garden",
+        hero=["There’s More", "Beneath the Surface."], tm=4.4, tv="10.4vw",
+        sub="A playful world of luscious fruits and delicate florals, where unexpected notes come together to create something beautifully distinctive.",
+        story="A Little Unexpected. A Little Enchanting.",
+        quote="A bowl of ripe cherries. Flowers picked along the way. The sweetness of a moment that feels entirely your own.",
+        body=["The Secret Garden is an invitation to explore the unexpected. A playful meeting of juicy fruits and delicate florals, with a romantic character that lingers."],
+        character="Floral. Fruity. Luminous.",
+        traits=[("Floral", "Delicate petals with a graceful presence."), ("Fruity", "Juicy, expressive and full of character."), ("Luminous", "Bright notes that bring a sense of lightness to your space.")],
+        desc="A playful expression of fruity florals and modern romance. Ripe cherry meets luminous florals, settling into a warm, comforting finish.",
+        notes=[("Top", "Cherry · Citrus"), ("Heart", "Magnolia · Rose"), ("Base", "Musk · Amber")],
+        real=None, others=["apple-pine", "ancient-amber"]),
+    "apple-pine": dict(
+        coll="Root &amp; Ripe",
+        hero=["Fresh From the Orchard.", "Warm to the Core."], tm=4.0, tv="8.8vw",
+        sub="Juicy fruits, aromatic spices and grounding woods, balanced for the way you live.",
+        story="Some Warmth Starts With Something Fresh.",
+        quote="A bowl of fruit on the counter. Spice in the air. Friends who stay longer than planned.",
+        body=["Root &amp; Ripe brings crisp and cosy together. Lively at first. Grounded all the way through."],
+        character="Fruity. Spiced. Woody.",
+        traits=[("Fruity", "Crisp, bright, just picked."), ("Spiced", "A gentle kick of warmth."), ("Woody", "Deep roots that hold it all together.")],
+        desc="Crisp orchard fruit meets aromatic spices and evergreen woods. A lively opening of green apple and cinnamon settles into a fresh, grounding blend of woods.",
+        notes=[("Top", "Green Apple · Cinnamon"), ("Heart", "Pine · Eucalyptus"), ("Base", "Cedarwood · Musk")],
+        real=("Where Root &amp; Ripe Finds Its Place.", "See how Root &amp; Ripe brings freshness and warmth into real homes and everyday moments."),
+        others=["mon-cherry", "ancient-amber"]),
+    "ancient-amber": dict(
+        coll="Sacred Amber",
+        hero=["Let the Evening Linger."], tm=4.0, tv="8.8vw",
+        sub="Rich amber, warm spices and sensual woods for an atmosphere that stays.",
+        story="Some Moments Ask You to Slow Down.",
+        quote="Dimmed lights. A favourite chair. The quiet after a long day.",
+        body=["Sacred Amber is an exploration of depth. Warm, velvety and made to be felt long after you notice it."],
+        character="Warm. Spiced. Resinous.",
+        traits=[("Warm", "A golden glow around the room."), ("Spiced", "Richness with an edge."), ("Resinous", "Deep, smooth and enveloping.")],
+        desc="A rich, velvety blend of amber, spices and sensual woods. Saffron and bergamot introduce the fragrance before warm amber and cedarwood settle into a soft finish of musk and vanilla.",
+        notes=[("Top", "Saffron · Bergamot"), ("Heart", "Amber · Cedarwood"), ("Base", "Musk · Vanilla")],
+        real=("Where Sacred Amber Finds Its Place.", "Discover the spaces, rituals and moments that make Sacred Amber part of everyday life."),
+        others=["mon-cherry", "apple-pine"]),
+}
+
 def page_fragrance(slug):
-    f = F[slug]; o = [s for s in ORDER if s != slug]
-    sc = LH_SCENE.get(slug)
-    notes = "".join(f'<div><p class="ey">{n}</p><p class="sr">{ph("Note TBC")}</p><div class="n">0{i+1}</div></div>' for i, n in enumerate(["Top", "Heart", "Base"]))
+    f = F[slug]; c = PAGES[slug]; sc = LH_SCENE[slug]; coll = c["coll"]
+    title = "".join(f'<span class="ln">{line}</span>' for line in c["hero"])
+    hero = (f'<section class="lh lh-scene lh-center lh-mid lh-copy" style="--tm:{c["tm"]};--tv:{c["tv"]}" aria-labelledby="h1">\n'
+            f'  <div class="tx"><p class="ey lh-coll">{coll}</p><h1 class="sr" id="h1">{title}</h1>\n'
+            f'    <div class="lh-sub"><p>{c["sub"]}</p>\n'
+            f'    <div class="cta"><a class="btn" href="#story">Discover {coll} ↓</a></div></div></div>\n'
+            f'  <div class="pl lh-ph"><img src="assets/img/{sc["img"]}?v={_v("assets/img/" + sc["img"])}" alt="{sc["alt"]}" width="{sc.get("w", 1200)}" height="{sc.get("h", 1607)}" fetchpriority="high"></div>\n'
+            f'</section>')
+    body_ps = "".join(f"<p>{t}</p>" for t in c["body"])
+    traits = "".join(f'<div><h3 class="sr">{t}</h3><p>{d}</p></div>' for t, d in c["traits"])
+    notes = "".join(f'<div><p class="ey">{n}</p><p class="sr">{v}</p></div>' for n, v in c["notes"])
+    steps = "".join(f'<div><div class="nu" aria-hidden="true">0{i}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(CARE_STEPS_SHARED, 1))
     tiles = "".join(f'<div class="tile ph2" role="img" aria-label="{lb} (photography to come)"><svg viewBox="0 0 60 30" fill="none" stroke="#fff" stroke-width="1" aria-hidden="true"><path d="M30 28V12M30 28 14 10M30 28 46 10M30 28 4 18M30 28 56 18"/></svg><span class="lb">{lb}</span></div>'
                     for lb in ["Packaging · box and label", "Reed detail · macro", "Styled in the home", "Label material · " + f["note"]])
-    steps = "".join(f'<div><div class="nu" aria-hidden="true">{r}</div><h3>{a}</h3>{ph(b)}</div>'
-                    for r, (a, b) in zip(["I.", "II.", "III."], [("Set up", "Draft: open, insert reeds, flip after day one. Supplier to confirm."),
-                                                                   ("Care", "Draft: flip reeds to refresh, keep upright."),
-                                                                   ("Placement", "Draft: good airflow, away from heat and surfaces.")]))
-    cards = "".join(f'''<a class="xc {F[s]["theme"]}" href="{s}.html"><div class="t"><p class="ey">{F[s]["tag"]}</p><p class="sr">{F[s]["name"]}</p><p style="font-size:14px;opacity:.8">{F[s]["mood"]}</p><span class="btn sm">Explore →</span></div>{plinth(s)}</a>''' for s in o)
-    # the gallery is dropped on pages with a scene photo (owner's request on Mon Cherry)
-    gallery = "" if (sc and sc.get("no_gallery")) else f'''<section class="band alt" aria-labelledby="gallery"><p class="ey" id="gallery">04 — Gallery</p>
+    gallery = "" if sc.get("no_gallery") else f'''<section class="band alt" aria-labelledby="gallery"><p class="ey" id="gallery">Gallery</p>
   <div class="bento"><div class="tile big pl {f["theme"]}"><img src="assets/img/{slug}.jpg" alt="{f["name"]} bottle, front view" loading="lazy"><span class="lb" style="color:#0B0B0A">Bottle · front view</span></div>{tiles}</div></section>'''
-    # shop photo: a styled scene where the owner supplied one, otherwise the bottle on its plinth
     buy_media = (f'<div class="pl buy-ph"><img src="assets/img/{sc["buy_img"]}?v={_v("assets/img/" + sc["buy_img"])}" alt="{sc["buy_alt"]}" width="1200" height="1607" loading="lazy"></div>'
-                 if (sc and sc.get("buy_img")) else plinth(slug))
-    lh_style = (' style="--tm:%s;--tv:%s"' % (sc["tm"], sc["tv"])) if (sc and sc.get("center")) else ""
-    if sc:
-        lh_html = (f'<section class="lh lh-scene{" lh-banner" if sc.get("banner") else ""}{" lh-center" if sc.get("center") else ""}{" lh-mid" if sc.get("mid") else ""}"{lh_style} aria-labelledby="h1">\n'
-                   f'  <div class="tx"><h1 class="sr" id="h1">{sc["title"]}</h1>\n'
-                   f'    {"<div class=lh-sub>" if sc.get("mid") else ""}<p>{f["mood"]} {ph("One-line scent intro")}</p>\n'
-                   f'    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div>{"</div>" if sc.get("mid") else ""}</div>\n'
-                   f'  <div class="pl lh-ph"><img src="assets/img/{sc["img"]}?v={_v("assets/img/" + sc["img"])}" alt="{sc["alt"]}" width="{sc.get("w", 1200)}" height="{sc.get("h", 1607)}" fetchpriority="high"></div>\n'
-                   f'</section>')
-    else:
-        lh_html = (f'<section class="lh" aria-labelledby="h1">\n'
-                   f'  <div class="tx"><p class="ey">{f["tag"]} — 120 ML</p><h1 class="sr" id="h1">{f["name"]}</h1>\n'
-                   f'    <p>{f["mood"]} {ph("One-line scent intro")}</p>\n'
-                   f'    <div class="cta"><a class="btn" href="#shop">Shop {f["name"]} ↓</a></div>{contour(f["contour"])}</div>\n'
-                   f'  {plinth(slug, "Product master · scene photo to come")}\n'
-                   f'</section>')
+                 if sc.get("buy_img") else plinth(slug))
+    # customer content: placeholders only until real reviews and photos are supplied
+    real = ""
+    if c["real"]:
+        h, t = c["real"]
+        ugc = "".join(f'<div class="tile ph2 t-dark" role="img" aria-label="{lb} (to come)"><span class="lb">{lb}</span></div>' for lb in ["Customer photo", "Video · real home", "Customer photo", "Social mention"])
+        revs = "".join(f'<figure class="rev-card"><blockquote>{ph("Customer review and rating to come")}</blockquote><figcaption class="ey">{ph("Customer name")}</figcaption></figure>' for _ in range(3))
+        real = f'''<section class="band alt" aria-labelledby="real"><p class="ey">06 — Real spaces</p><h2 class="sr h2" id="real" style="margin-top:14px">{h}</h2>
+  <p class="sub">{t}</p><div class="ugc">{ugc}</div><div class="revs">{revs}</div>
+  <p style="margin-top:40px"><a class="btn" href="index.html#h-real">Explore Customer Experiences →</a></p></section>'''
+    cards = "".join(f'''<a class="xc {F[s]["theme"]}" href="{s}.html"><div class="t"><p class="ey">{F[s]["name"]}</p><p class="sr">{F[s]["tag"]}</p><p style="font-size:14px;opacity:.8">{F[s]["mood"]}</p><span class="btn sm">Explore →</span></div>{plinth(s)}</a>''' for s in c["others"])
     body = f'''<main id="main">
-{lh_html}
-<section class="band alt story-band fstory" aria-labelledby="h-fstory">
+{hero}
+<section class="band alt story-band fstory" id="story" aria-labelledby="h-fstory">
   <div class="sb-stick">
-    <p class="ey">02 — Fragrance story</p>
-    <div class="story"><h2 class="sr" id="h-fstory" data-scrub>{ph("Editorial headline")}</h2>
-      <div class="bd"><p class="q">{ph("Pull quote about the atmosphere")}</p>
-        <p>{ph("Paragraph 1: the mood this scent creates, about 35 words.")}</p>
-        <p>{ph("Paragraph 2: where it fits in the home, about 35 words.")}</p>
-        <p class="placed"><span class="ey">Best placed in</span> {ph("Entryway, living room, bedroom")}</p></div></div>
+    <p class="ey">02 — Collection story</p>
+    <div class="story"><h2 class="sr" id="h-fstory" data-scrub>{c["story"]}</h2>
+      <div class="bd"><p class="q">{c["quote"]}</p>{body_ps}</div></div>
   </div>
 </section>
-<section class="band" aria-labelledby="profile"><p class="ey">03 — Scent profile</p><h2 class="sr h2" id="profile" style="margin-top:14px">Notes, layer by layer</h2>
+<section class="band chars" aria-labelledby="character"><p class="ey">03 — The character</p><h2 class="sr h2" id="character" style="margin-top:14px">{c["character"]}</h2>
+  <div class="notes">{traits}</div></section>
+<section class="band alt meet" aria-labelledby="meet"><p class="ey">04 — Meet the fragrance</p><h2 class="sr h2" id="meet" style="margin-top:14px">Meet {f["name"]}.</h2>
+  <p class="sub">{c["desc"]}</p>
+  <p class="ey" style="margin-top:44px">Fragrance notes</p>
   <div class="tl" aria-hidden="true"><i></i><b style="left:0"></b><b style="left:50%"></b><b style="right:0"></b></div>
   <div class="notes">{notes}</div>
-  <p class="ey" style="margin-top:34px">Key notes · {NOTES[slug]}</p>
-  <div class="meters"><span><b>Longevity</b> &nbsp;{ph("TBC")}</span><span><b>Intensity</b> &nbsp;{ph("TBC")}</span><span><b>Family</b> &nbsp;{ph("TBC")}</span></div></section>
+  <p style="margin-top:44px"><a class="btn" href="#shop">Discover {f["name"]} ↓</a></p></section>
 {gallery}
 <section class="buy" id="shop" aria-labelledby="buyh" data-buy>
   {buy_media}
-  <div class="info"><p class="ey">05 — Shop · {f["tag"]}</p><h2 class="sr" id="buyh">{f["name"]}</h2>
+  <div class="info"><p class="ey">Shop · {coll}</p><h2 class="sr" id="buyh">{f["name"]}</h2>
     <p class="price" data-price="{slug}">{ph("Price")}</p>
     <p style="font-size:15px"><b>Size</b> &nbsp; 120 ml / 4.06 fl. oz. <span style="opacity:.55">· one size</span></p>
     <div><p class="ey" style="margin-bottom:10px">Quantity</p><div class="qty"><button type="button" data-step="-1" aria-label="Decrease quantity">−</button><input type="text" inputmode="numeric" value="1" aria-label="Quantity" readonly><button type="button" data-step="1" aria-label="Increase quantity">+</button></div></div>
     <button class="btn full" type="button" data-add="{slug}">Add to Cart</button>
     <div class="rassure"><span>{ph("Shipping")}</span><span>{ph("Returns")}</span><span>{ph("Secure payment")}</span></div></div>
 </section>
-<section class="band" aria-labelledby="how"><p class="ey">06 — How to use</p><h2 class="sr h2" id="how" style="margin-top:14px">Set up in a minute</h2><div class="steps">{steps}</div></section>
-<section class="band alt" aria-labelledby="explore"><p class="ey" id="explore">07 — Explore the collection</p><div class="xcol">{cards}</div></section>
+<section class="band" aria-labelledby="how"><p class="ey">05 — Product care</p><h2 class="sr h2" id="how" style="margin-top:14px">Make Every Scent Last.</h2>
+  <p class="sub">A little care helps you enjoy your fragrance and make the most of every moment.</p><div class="steps four">{steps}</div>
+  <p style="margin-top:44px"><a class="btn" href="index.html#care">View the Product Care Guide →</a></p></section>
+{real}
+<section class="band" aria-labelledby="explore"><p class="ey">07 — Explore other worlds</p><h2 class="sr h2" id="explore" style="margin-top:14px">Another World Is Waiting.</h2>
+  <p class="sub">Discover the other SOLASCENT collections.</p><div class="xcol">{cards}</div>
+  <p style="margin-top:44px"><a class="btn" href="index.html#collections">Explore the Collections →</a></p></section>
 </main>
-<div class="buybar" id="buybar" aria-label="Quick add"><div><p class="ey">{f["tag"]} · 120 ML</p><p class="sr">{f["name"]}</p></div>
+<div class="buybar" id="buybar" aria-label="Quick add"><div><p class="ey">{coll} · 120 ML</p><p class="sr">{f["name"]}</p></div>
   <div class="r"><span data-price="{slug}">{ph("Price")}</span><button class="btn" type="button" data-add="{slug}">Add to Cart</button></div></div>
 '''
-    return (head(f'{f["name"]} Reed Diffuser — {f["tag"]} | Solascent', f'{f["name"]} premium reed diffuser by Solascent. {f["mood"]}', f["theme"], f"assets/img/{slug}.jpg")
+    return (head(f'{coll} — {f["name"]} Reed Diffuser | Solascent', c["sub"], f["theme"], f"assets/img/{slug}.jpg")
             + header(f["name"], f["theme"] == "t-cherry") + body + footer() + DRAWER + scripts())
 
 def page_shop():
