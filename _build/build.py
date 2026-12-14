@@ -305,8 +305,8 @@ NOTES = {"ancient-amber": "Saffron · Bergamot · Amber · Cedarwood · Vanilla"
 # product pages whose top section uses a full-screen scene photo and the collection name as title
 LH_SCENE = {"ancient-amber": dict(title="Sacred Amber", img="ancient-amber-banner.jpg", w=1672, h=941, center=True, mid=True, tm=5.35, tv="15vw",
                                   alt="Close-up of polished amber stones in deep orange, red and honey tones"),
-            "mon-cherry": dict(title="The Secret Garden", img="mon-cherry-poppies.jpg", w=1672, h=941, center=True, mid=True, tm=4.15, tv="11.8vw",
-                               alt="Red and pink poppies on a misty shore at dusk", no_gallery=True,
+            "mon-cherry": dict(title="The Secret Garden", img="mon-cherry-garden.jpg", w=1672, h=941, center=True, mid=True, tm=4.15, tv="11.8vw",
+                               alt="Sunlit rose garden with a path winding between old trees", no_gallery=True,
                                buy_img="mon-cherry-hero.jpg", buy_alt="Mon Cherry reed diffuser wrapped in twisting driftwood with white orchids"),
             "apple-pine": dict(title="Root &amp; Ripe", img="apple-pine-banner.jpg", w=1920, h=1000, center=True, mid=True, tm=6.5, tv="16vw",
                                alt="Close-up of dark carved wood with glowing golden resin running through the grain")}

@@ -1038,3 +1038,7 @@ body.t-cherry .site-header,body.t-apple .site-header{--bg:#0B0B0A;--fg:#FFFCF3;-
 @media (min-width:901px){body.t-apple .ncards .nc figcaption .sr{font-size:clamp(17px,1.6vw,24px);white-space:nowrap}}
 /* Root & Ripe care photo: dimmed enough for white text while the room still shows */
 body.t-apple .care-line.care-pic::before{background:rgba(14,11,9,.74)}
+/* Secret Garden hero: dark fill so the button stays readable over the bright garden path */
+body.t-cherry main>section.lh .btn{background:#0B0B0A;color:#dfbe6b}
+/* Secret Garden hero: the rose garden is dimmed a little more than the other banners */
+body.t-cherry .lh-center::before{background:radial-gradient(ellipse at center,rgba(11,11,10,.68) 0%,rgba(11,11,10,.54) 60%,rgba(11,11,10,.46) 100%)}
